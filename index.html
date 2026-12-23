@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -11,8 +12,14 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
-  <header class="topline"><span class="brand-mark">✦</span><span>حكاية محمد وهبة</span><span class="topline-note">بكل الحب 🤍</span></header>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="topline">
+    <span class="brand-mark">✦</span>
+    <span>حكاية محمد وهبة</span>
+    <span class="topline-note">بكل الحب 🤍</span>
+  </header>
 
   <main>
     <section id="welcome" class="screen active welcome-screen">
@@ -20,7 +27,7 @@
       <p class="eyebrow">حكاية بدأت بصدفة… وكبرت بحب</p>
       <h1>محمد <span>وهبة</span></h1>
       <p class="welcome-copy">ولأن أجمل الحكايات تستحق نهاية تشبهها…<br>لحظة تفضل معاكم العمر كله. 🤍</p>
-      <button class="gold-button" id="startButton">ابدأ الحكاية <span>✧</span></button>
+      <button type="button" class="gold-button" id="startButton">ابدأ الحكاية <span>✧</span></button>
       <div class="welcome-foot">صُنعت بمحبة، لتبقى ذكرى جميلة</div>
     </section>
 
@@ -31,59 +38,139 @@
         <p>كل باب وراه تفصيلة… وكل تفصيلة إلها مكان بالقلب.</p>
       </div>
       <div class="door-grid">
-        <button class="door-card" data-room="clues"><span class="door-number">01</span><span class="door-icon">⌑</span><strong>أثر يقود إلى سر</strong><small>ثلاثة مفاتيح لفتح الحكاية</small><span class="door-status" id="status-clues">ابدأوا من هنا</span></button>
-        <button class="door-card locked" data-room="memory"><span class="door-number">02</span><span class="door-icon">❋</span><strong>ذكري بتستاهل تتعاد</strong><small>عجلة الحكايات واللحظات</small><span class="door-status" id="status-memory">مغلق 🔒</span></button>
-        <button class="door-card locked" data-room="gift"><span class="door-number">03</span><span class="door-icon">♧</span><strong>الهدية المخفية</strong><small>رسالة صغيرة ومفاجأة من القلب</small><span class="door-status" id="status-gift">مغلق 🔒</span></button>
-        <button class="door-card locked" data-room="wishes"><span class="door-number">04</span><span class="door-icon">☾</span><strong>مرصد الأحلام</strong><small>أربع أمنيات تحت سماء واحدة</small><span class="door-status" id="status-wishes">مغلق 🔒</span></button>
+        <button type="button" class="door-card" data-room="clues"><span class="door-number">01</span><span class="door-icon">⌑</span><strong>أثر يقود إلى سر</strong><small>ثلاثة مفاتيح لفتح الحكاية</small><span class="door-status" id="status-clues">ابدأوا من هنا</span></button>
+        <button type="button" class="door-card locked" data-room="memory"><span class="door-number">02</span><span class="door-icon">❋</span><strong>ذكري بتستاهل تتعاد</strong><small>عجلة الحكايات واللحظات</small><span class="door-status" id="status-memory">مغلق 🔒</span></button>
+        <button type="button" class="door-card locked" data-room="gift"><span class="door-number">03</span><span class="door-icon">♧</span><strong>الهدية المخفية</strong><small>رسالة صغيرة ومفاجأة من القلب</small><span class="door-status" id="status-gift">مغلق 🔒</span></button>
+        <button type="button" class="door-card locked" data-room="wishes"><span class="door-number">04</span><span class="door-icon">☾</span><strong>مرصد الأحلام</strong><small>أربع أمنيات تحت سماء واحدة</small><span class="door-status" id="status-wishes">مغلق 🔒</span></button>
       </div>
-      <div class="world-bottom"><span id="progressText">تم فتح 0 من 4 أبواب</span><button class="text-button" id="finalShortcut" disabled>البوابة الأخيرة ←</button></div>
+      <div class="world-bottom">
+        <span id="progressText">تم إنجاز 0 من 3 غرف</span>
+        <button type="button" class="text-button" id="finalShortcut" disabled>البوابة الأخيرة ←</button>
+      </div>
     </section>
 
     <section id="clues" class="screen room-screen">
-      <button class="back-button" data-back>← العودة للعالم</button>
-      <div class="section-heading"><p class="eyebrow">أثر يقود إلى سر</p><h2>ثلاثة مفاتيح… وثلاث حكايات</h2><p>حلّوا المفاتيح بالترتيب، وكل إجابة صحيحة تفتح باباً جديداً.</p></div>
+      <button type="button" class="back-button" data-back>← العودة للعالم</button>
+      <div class="section-heading">
+        <p class="eyebrow">أثر يقود إلى سر</p>
+        <h2>ثلاثة مفاتيح… وثلاث حكايات</h2>
+        <p>حلّوا المفاتيح بالترتيب، وكل إجابة صحيحة تفتح باباً جديداً.</p>
+      </div>
       <div class="clue-list">
-        <article class="clue-card" id="clue-card-0"><span class="clue-index">المفتاح الأول</span><h3>في أي يوم بدأت حكاية الخطوبة؟</h3><p class="hint">اكتبوا التاريخ كما تتذكروه.</p><div class="answer-row"><input id="answer-0" type="text" inputmode="numeric" placeholder="اليوم-الشهر-السنة" autocomplete="off"><button class="small-gold" data-check="0">تحقق</button></div><p class="feedback" id="feedback-0"></p></article>
-        <article class="clue-card is-disabled" id="clue-card-1"><span class="clue-index">المفتاح الثاني</span><h3>متى وُلدت هبة؟</h3><p class="hint">تاريخ ميلاد صاحبة الحكاية.</p><div class="answer-row"><input id="answer-1" type="text" inputmode="numeric" placeholder="اليوم-الشهر-السنة" autocomplete="off" disabled><button class="small-gold" data-check="1" disabled>تحقق</button></div><p class="feedback" id="feedback-1"></p></article>
-        <article class="clue-card is-disabled" id="clue-card-2"><span class="clue-index">المفتاح الثالث</span><h3>في كلمة دايمًا بتقولها لحبيبتك، فيها غزل ودلع، وبقت من الكلمات المميزة بينكم… إيه هي؟</h3><div class="answer-row"><input id="answer-2" type="text" placeholder="اكتبوا الكلمة" autocomplete="off" disabled><button class="small-gold" data-check="2" disabled>تحقق</button></div><p class="feedback" id="feedback-2"></p></article>
+        <article class="clue-card" id="clue-card-0">
+          <span class="clue-index">المفتاح الأول</span>
+          <h3>في أي يوم بدأت حكاية الخطوبة؟</h3>
+          <p class="hint">اكتبوا التاريخ كما تتذكروه.</p>
+          <div class="answer-row">
+            <input id="answer-0" type="text" inputmode="numeric" placeholder="اليوم-الشهر-السنة" autocomplete="off">
+            <button type="button" class="small-gold" data-check="0">تحقق</button>
+          </div>
+          <p class="feedback" id="feedback-0"></p>
+        </article>
+
+        <article class="clue-card is-disabled" id="clue-card-1">
+          <span class="clue-index">المفتاح الثاني</span>
+          <h3>متى وُلدت هبة؟</h3>
+          <p class="hint">تاريخ ميلاد صاحبة الحكاية.</p>
+          <div class="answer-row">
+            <input id="answer-1" type="text" inputmode="numeric" placeholder="اليوم-الشهر-السنة" autocomplete="off" disabled>
+            <button type="button" class="small-gold" data-check="1" disabled>تحقق</button>
+          </div>
+          <p class="feedback" id="feedback-1"></p>
+        </article>
+
+        <article class="clue-card is-disabled" id="clue-card-2">
+          <span class="clue-index">المفتاح الثالث</span>
+          <h3>في كلمة دايمًا بتقولها لحبيبتك، فيها غزل ودلع، وبقت من الكلمات المميزة بينكم… إيه هي؟</h3>
+          <div class="answer-row">
+            <input id="answer-2" type="text" placeholder="اكتبوا الكلمة" autocomplete="off" disabled>
+            <button type="button" class="small-gold" data-check="2" disabled>تحقق</button>
+          </div>
+          <p class="feedback" id="feedback-2"></p>
+        </article>
       </div>
     </section>
 
     <section id="memory" class="screen room-screen">
-      <button class="back-button" data-back>← العودة للعالم</button>
-      <div class="section-heading"><p class="eyebrow">ذكري بتستاهل تتعاد</p><h2>عجلة الحكايات</h2><p>لفّوا العجلة، وخلي كل مرة ترجعلكم ذكرى من اللي بتحبوها.</p></div>
-      <div class="wheel-wrap"><div class="wheel-pointer">▼</div><div class="wheel" id="wheel"><div class="wheel-center">لفّوا<br>الحكاية</div></div></div>
-      <button class="gold-button" id="spinButton">خلّينا نلفّ ✨</button>
-      <article class="memory-result hidden" id="memoryResult"><h3 id="memoryTitle"></h3><p id="memoryText"></p><div id="memoryMedia" class="memory-media"></div><button class="small-gold" id="nextSpin">كمّلوا الحكاية</button></article>
+      <button type="button" class="back-button" data-back>← العودة للعالم</button>
+      <div class="section-heading">
+        <p class="eyebrow">ذكري بتستاهل تتعاد</p>
+        <h2>عجلة الحكايات</h2>
+        <p>لفّوا العجلة، وخلي كل مرة ترجعلكم ذكرى من اللي بتحبوها.</p>
+      </div>
+      <div class="wheel-wrap">
+        <div class="wheel-pointer">▼</div>
+        <div class="wheel" id="wheel"><div class="wheel-center">لفّوا<br>الحكاية</div></div>
+      </div>
+      <button type="button" class="gold-button" id="spinButton">خلّينا نلفّ ✨</button>
+      <article class="memory-result hidden" id="memoryResult">
+        <h3 id="memoryTitle"></h3>
+        <p id="memoryText"></p>
+        <div id="memoryMedia" class="memory-media"></div>
+        <button type="button" class="small-gold" id="nextSpin">كمّلوا الحكاية</button>
+      </article>
       <p class="muted-note" id="wheelRemaining">باقي 4 مفاجآت</p>
     </section>
 
     <section id="gift" class="screen room-screen">
-      <button class="back-button" data-back>← العودة للعالم</button>
-      <div class="section-heading"><p class="eyebrow">الهدية المخفية</p><h2>في كلام من القلب…</h2><p>افتحوا الهدية على مهلكم.</p></div>
-      <button class="gift-box" id="giftBox" aria-label="افتح الهدية"><span>🎁</span><small>اضغط لفتح الهدية</small></button>
-      <article id="giftMessage" class="letter hidden"><div class="letter-star">✧</div><p>يمكن أجمل حاجة في الحكاية مش بس إننا لقينا بعض، لكن إننا بقينا نختار بعض كل يوم…<br>في أيام هتكون سهلة، وأيام تانية محتاجة صبر وتفاهم، بس الأهم نفضل دايمًا سند لبعض، ونلاقي في بعض البيت اللي نرتاح فيه.<br>خلي الضحكة بينا دايمًا حاضرة، وخلي كل يوم جديد يضيف لحكايتنا ذكرى حلوة.<br><strong>بحبك</strong></p><button class="gold-button" id="claimGift">استلم المفاجأة</button></article>
-      <div id="giftReveal" class="gift-reveal hidden"><img src="IMG-20261219-WA0009.jpg" alt="صورة الهدية" class="gift-photo"><audio id="giftAudio" src="Savetik_1797793465.mp3" preload="none" controls></audio></div>
+      <button type="button" class="back-button" data-back>← العودة للعالم</button>
+      <div class="section-heading">
+        <p class="eyebrow">الهدية المخفية</p>
+        <h2>في كلام من القلب…</h2>
+        <p>افتحوا الهدية على مهلكم.</p>
+      </div>
+      <button type="button" class="gift-box" id="giftBox" aria-label="افتح الهدية">
+        <span>🎁</span>
+        <small>اضغط لفتح الهدية</small>
+      </button>
+      <article id="giftMessage" class="letter hidden">
+        <div class="letter-star">✧</div>
+        <p>يمكن أجمل حاجة في الحكاية مش بس إننا لقينا بعض، لكن إننا بقينا نختار بعض كل يوم…<br>في أيام هتكون سهلة، وأيام تانية محتاجة صبر وتفاهم، بس الأهم نفضل دايمًا سند لبعض، ونلاقي في بعض البيت اللي نرتاح فيه.<br>خلي الضحكة بينا دايمًا حاضرة، وخلي كل يوم جديد يضيف لحكايتنا ذكرى حلوة.<br><strong>بحبك</strong></p>
+        <button type="button" class="gold-button" id="claimGift">استلم المفاجأة</button>
+      </article>
+      <div id="giftReveal" class="gift-reveal hidden">
+        <img src="IMG-20261219-WA0009.jpg" alt="صورة الهدية" class="gift-photo">
+        <audio id="giftAudio" src="Savetik_1797793465.mp3" preload="none" controls></audio>
+      </div>
     </section>
 
     <section id="wishes" class="screen room-screen">
-      <button class="back-button" data-back>← العودة للعالم</button>
-      <div class="section-heading"><p class="eyebrow">مرصد الأحلام</p><h2>أمنيات تحت نفس السما</h2><p>اضغطوا على النجوم واحدة واحدة، واكتشفوا الأمنيات المخبّاية.</p></div>
-      <div class="sky-scene"><div class="moon" id="moon" role="button" tabindex="0" aria-label="القمر">☾</div><button class="star star-one" data-star="0">✦</button><button class="star star-two" data-star="1">✦</button><button class="star star-three" data-star="2">✦</button><button class="star star-four" data-star="3">✦</button></div>
+      <button type="button" class="back-button" data-back>← العودة للعالم</button>
+      <div class="section-heading">
+        <p class="eyebrow">مرصد الأحلام</p>
+        <h2>أمنيات تحت نفس السما</h2>
+        <p>اضغطوا على النجوم واحدة واحدة، واكتشفوا الأمنيات المخبّاية.</p>
+      </div>
+      <div class="sky-scene">
+        <div class="moon" id="moon" role="button" tabindex="0" aria-label="القمر">☾</div>
+        <button type="button" class="star star-one" data-star="0">✦</button>
+        <button type="button" class="star star-two" data-star="1">✦</button>
+        <button type="button" class="star star-three" data-star="2">✦</button>
+        <button type="button" class="star star-four" data-star="3">✦</button>
+      </div>
       <div class="wish-message" id="wishMessage">اختاروا نجمة لتظهر أمنيتها هنا.</div>
       <p class="moon-hint" id="moonHint">القمر رح يضيء بعد ما تكتشفوا الأمنيات الأربع.</p>
     </section>
 
     <section id="final" class="screen room-screen final-screen">
-      <div class="section-heading"><p class="eyebrow">البوابة الأخيرة</p><h2>لحظة تفضل معاكم العمر كله</h2><p>وفي الختام… لحظة حلوة تفضل ذكرى في قلوبكم لسنين جاية. 🤍</p></div>
+      <div class="section-heading">
+        <p class="eyebrow">البوابة الأخيرة</p>
+        <h2>لحظة تفضل معاكم العمر كله</h2>
+        <p>وفي الختام… لحظة حلوة تفضل ذكرى في قلوبكم لسنين جاية. 🤍</p>
+      </div>
       <video class="final-video" id="finalVideo" src="lv_0_20261220222004.mp4" controls playsinline preload="metadata"></video>
       <div class="final-letter hidden" id="finalLetter">ويمكن الحكاية لسه بأولها… ولسه مستنيين أيام كتير حلوة، وذكريات أجمل، وعمر مليان حب. خلي كل لحظة جاية تكون بداية لحكاية جديدة. 🤍</div>
-      <button class="text-button" data-back>العودة للعالم</button>
+      <button type="button" class="text-button" data-back>العودة للعالم</button>
     </section>
   </main>
 
   <footer>صُنعت بمحبة لتكون ذكرى لا تشبه غيرها <span>✦</span></footer>
-  <div class="lightbox hidden" id="lightbox"><button id="closeLightbox" aria-label="إغلاق">×</button><img id="lightboxImage" alt="عرض الصورة"></div>
-  <script src="script.js?v=2"></script>
+
+  <div class="lightbox hidden" id="lightbox">
+    <button type="button" id="closeLightbox" aria-label="إغلاق">×</button>
+    <img id="lightboxImage" alt="عرض الصورة">
+  </div>
+
+  <script src="script.js?v=3"></script>
 </body>
 </html>
