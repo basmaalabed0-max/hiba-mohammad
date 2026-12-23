@@ -149,3 +149,46 @@ $('closeLightbox').addEventListener('click', () => $('lightbox').classList.add('
 $('lightbox').addEventListener('click', e => { if (e.target === $('lightbox')) $('lightbox').classList.add('hidden'); });
 window.addEventListener('resize', () => { if ($('memory').classList.contains('active')) drawWheel(); });
 updateWorld();
+
+/* إصلاح التنقل بين الشاشات فقط */
+document.addEventListener('click', function (event) {
+  const start = event.target.closest('#startButton');
+  const back = event.target.closest('[data-back]');
+  const door = event.target.closest('.door-card');
+  const final = event.target.closest('#finalShortcut');
+
+  let destination = null;
+
+  if (start) {
+    destination = 'world';
+  } else if (back) {
+    destination = 'world';
+  } else if (door) {
+    if (door.classList.contains('locked')) return;
+    destination = door.dataset.room;
+  } else if (final && !final.disabled) {
+    destination = 'final';
+  }
+
+  if (!destination) return;
+
+  event.preventDefault();
+  event.stopImmediatePropagation();
+
+  document.querySelectorAll('.screen').forEach(screen => {
+    screen.classList.remove('active');
+    screen.setAttribute('aria-hidden', 'true');
+  });
+
+  const nextScreen = document.getElementById(destination);
+  if (!nextScreen) return;
+
+  nextScreen.classList.add('active');
+  nextScreen.setAttribute('aria-hidden', 'false');
+
+  if (destination === 'memory' && typeof drawWheel === 'function') {
+    drawWheel();
+  }
+
+  window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+}, true);
