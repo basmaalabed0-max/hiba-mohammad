@@ -35,14 +35,19 @@ function updateWorld() {
 }
 $('finalShortcut').addEventListener('click', () => { if (Object.values(completed).every(Boolean)) show('final'); });
 
-function normalize(value) {
-  return value.trim().replace(/[\s./\\]/g, '-').replace(/ـ/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي');
+function normalizeText(value) {
+  return value.trim().replace(/ـ/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/[\s-]+/g, ' ');
+}
+function normalizeDate(value) {
+  const western = value.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+  const parts = western.split(/[^0-9]+/).filter(Boolean).map(Number);
+  return parts.length === 3 ? parts.join('-') : '';
 }
 document.querySelectorAll('[data-check]').forEach(button => button.addEventListener('click', () => {
   const index = Number(button.dataset.check);
   if (solved[index]) return;
   const value = $('answer-' + index).value;
-  const correct = index === 2 ? normalize(value).replace(/-/g, ' ') === normalize(answers[index]).replace(/-/g, ' ') : normalize(value) === normalize(answers[index]);
+  const correct = index === 2 ? normalizeText(value) === normalizeText(answers[index]) : normalizeDate(value) === normalizeDate(answers[index]);
   if (!correct) { $('feedback-' + index).textContent = 'مش هاد المفتاح… جرّبوا مرة ثانية 🤍'; return; }
   solved[index] = true;
   $('feedback-' + index).textContent = 'إجابة صحيحة! انفتح باب جديد ✨';
@@ -71,7 +76,7 @@ function drawWheel() {
   wheel.querySelectorAll('.wheel-label').forEach(n => n.remove());
   available.forEach((label, i) => {
     const node = document.createElement('span'); node.className = 'wheel-label'; node.textContent = label;
-    const angle = (i + .5) * (360 / available.length) - 90;
+    const angle = (i + .5) * (360 / available.length);
     node.style.cssText = `position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(${angle}deg) translateY(-${Math.min(112, wheel.clientWidth*.34)}px) rotate(${-angle}deg);font-size:clamp(9px,2.6vw,12px);color:#f2d99f;white-space:nowrap;pointer-events:none`;
     wheel.appendChild(node);
   });
@@ -82,7 +87,7 @@ function spinWheel() {
   const chosenPosition = Math.floor(Math.random() * remaining.length);
   currentMemory = remaining[chosenPosition];
   const sector = 360 / remaining.length;
-  const target = 360 - (chosenPosition * sector + sector / 2);
+  const target = (360 - (chosenPosition * sector + sector / 2) + 360) % 360;
   rotation += 360 * 5 + ((target - (rotation % 360) + 360) % 360);
   $('wheel').style.transform = `rotate(${rotation}deg)`;
   $('spinButton').disabled = true;
