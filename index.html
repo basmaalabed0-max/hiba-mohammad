@@ -1,372 +1,89 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>هبة ومحمد — بداية الحكاية</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#090909;--panel:#12100d;--gold:#c9a45b;--light:#f0d89b;--white:#f7f1e7;--muted:#b8b1a5;--line:rgba(201,164,91,.27)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--white);font-family:Cairo,sans-serif;min-height:100vh;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 10%,rgba(153,111,40,.13),transparent 45%),radial-gradient(ellipse at 10% 90%,rgba(153,111,40,.07),transparent 35%);z-index:-1}
-button,input{font:inherit}
-button{cursor:pointer}
-.screen{display:none;min-height:100vh;padding:100px 6% 65px;animation:fade .7s}
-.screen.active{display:block}
-@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.center-screen{min-height:100vh;display:none;align-items:center;justify-content:center;text-align:center;padding:30px 6%}
-.center-screen.active{display:flex}
-.wrap{max-width:1000px;margin:auto}
-.kicker{color:var(--gold);font-size:11px;letter-spacing:2px;margin-bottom:12px}
-h1,h2,h3{font-family:Amiri,serif;font-weight:400}
-h1{font-size:clamp(34px,7vw,65px);color:var(--light);margin:10px 0}
-h2{font-size:clamp(27px,5vw,40px);color:var(--light);text-align:center;margin:8px 0 14px}
-h3{font-size:25px;color:var(--light)}
-p{line-height:2.2;color:#c9bead}
-.hero-names{font-size:25px;letter-spacing:2px;margin:20px 0 5px}
-.hero-names span{color:var(--gold);padding:0 12px}
-.subtitle{color:var(--light);font-size:14px;margin:8px auto 30px}
-.intro{font:22px Amiri,serif;line-height:2;color:#e9ddc7;max-width:650px;margin:15px auto}
-.gold-btn{border:1px solid var(--gold);background:linear-gradient(135deg,#d5b36f,#a67b36);color:#17120a;border-radius:3px;padding:12px 27px;font-weight:800;margin:10px 5px;box-shadow:0 8px 28px #0006;transition:.25s}
-.gold-btn:hover{transform:translateY(-3px)}
-.ghost-btn{border:1px solid var(--gold);background:transparent;color:var(--light);padding:10px 22px;margin:8px;border-radius:3px}
-.topline{position:fixed;top:0;right:0;left:0;height:65px;background:#090909df;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 6%;z-index:10}
-.brand{font:20px Georgia,serif;color:var(--light);letter-spacing:2px}
-.back{background:none;border:1px solid var(--line);color:var(--light);padding:7px 14px}
-.doors{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;max-width:850px;margin:35px auto}
-.door{background:linear-gradient(145deg,#1b1710,#0d0c0a);border:1px solid var(--line);padding:28px 15px;text-align:center;min-height:170px;color:var(--white);transition:.25s}
-.door:hover:not(:disabled){transform:translateY(-5px);border-color:var(--gold)}
-.door:disabled{opacity:.35;cursor:not-allowed}
-.door .symbol{font-size:32px;color:var(--gold)}
-.door strong{display:block;font:23px Amiri,serif;color:var(--light);margin:8px}
-.door small{color:var(--muted);font-size:11px}
-.panel{max-width:760px;margin:25px auto;padding:28px 22px;border:1px solid var(--line);background:linear-gradient(145deg,#17140f,#0e0d0b);text-align:center}
-.code-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:18px 0}
-.code-row input{background:#090909;border:1px solid #806333;color:var(--light);padding:12px;width:min(250px,65%);text-align:center;outline:none}
-.feedback{min-height:28px;color:var(--light);font-size:13px}
-.lock-note{font-size:11px;color:#928674}
-.wheel-wrap{width:230px;height:230px;margin:30px auto;position:relative}
-.wheel{width:230px;height:230px;border-radius:50%;border:6px solid #b38a43;background:conic-gradient(#4a361a 0 25%,#17130d 25% 50%,#4a361a 50% 75%,#17130d 75%);position:relative;transition:transform 4s cubic-bezier(.12,.7,.12,1);box-shadow:0 0 35px #c9a45b22}
-.wheel span{position:absolute;font-size:12px;color:#f0d9a6;font-weight:700}
-.wheel span:nth-child(1){top:35px;left:83px}
-.wheel span:nth-child(2){right:20px;top:105px}
-.wheel span:nth-child(3){bottom:35px;left:83px}
-.wheel span:nth-child(4){left:20px;top:105px}
-.pointer{position:absolute;z-index:2;top:-15px;left:calc(50% - 12px);font-size:25px;color:var(--light)}
-.memory-result{max-width:760px;margin:25px auto;padding:22px;border:1px solid var(--line);background:#12100d;display:none}
-.memory-result.show{display:block;animation:fade .6s}
-.memory-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:20px auto;max-width:560px}
-.memory-grid img{width:100%;aspect-ratio:1;object-fit:cover;border:1px solid var(--gold);cursor:zoom-in}
-.memory-video{width:100%;max-width:650px;max-height:420px;border:1px solid var(--gold);background:#000}
-.memory-single{max-width:520px;width:100%;max-height:440px;object-fit:contain;border:1px solid var(--gold)}
-.gift-box{width:150px;height:115px;margin:30px auto 18px;position:relative;border:1px solid #f0d79e;background:linear-gradient(145deg,#d7b66f,#805a24);color:#211707;box-shadow:0 10px 35px #0008;transition:.3s}
-.gift-box:before{content:"";position:absolute;top:-13px;left:-5px;right:-5px;height:22px;background:linear-gradient(90deg,#f0d89b,#9a7134);border:1px solid #f6e4b5}
-.gift-box span{display:block;font-size:38px;margin-top:15px}
-.gift-box b{font-size:12px}
-.gift-message{display:none;max-width:570px;margin:22px auto;padding:22px;border:1px solid var(--line);background:#c9a45b0c;line-height:2.4;color:#f2e5cb;white-space:pre-line}
-.gift-message.show{display:block;animation:fade .6s}
-.gift-surprise{display:none}
-.gift-surprise.show{display:block;animation:fade .7s}
-.gift-surprise img{max-width:100%;max-height:470px;border:1px solid var(--gold);margin:15px auto;display:block}
-.stars-area{position:relative;max-width:700px;min-height:360px;margin:25px auto;display:grid;grid-template-columns:1fr 1fr;align-items:center;justify-items:center;gap:15px}
-.star{background:none;border:0;color:#55472d;font-size:48px;text-shadow:0 0 15px #c9a45b22;transition:.4s}
-.star.lit{color:#f5d78d;text-shadow:0 0 25px #e7bd61;transform:scale(1.2)}
-.star-text{font-size:12px;color:var(--light);max-width:240px;min-height:45px}
-.moon{grid-column:1/3;background:none;border:0;font-size:65px;color:#544a36;transition:.5s}
-.moon.lit{color:#f4d98f;text-shadow:0 0 35px #f0d89b}
-.moon-message{display:none;max-width:600px;margin:10px auto;font:22px Amiri,serif;color:var(--light);line-height:2}
-.moon-message.show{display:block;animation:fade .7s}
-.final-video{width:100%;max-width:720px;max-height:440px;background:#000;border:1px solid var(--gold);margin:22px auto;display:block}
-.final-text{max-width:650px;margin:18px auto;font:22px Amiri,serif;line-height:2;color:var(--light)}
-#lightbox{display:none;position:fixed;inset:0;background:#000e;z-index:50;align-items:center;justify-content:center;padding:20px}
-#lightbox.show{display:flex}
-#lightbox img{max-width:95vw;max-height:88vh;border:1px solid var(--gold)}
-#lightbox button{position:absolute;top:15px;left:20px;background:none;color:var(--light);border:1px solid var(--gold);font-size:25px;width:42px;height:42px}
-footer{text-align:center;color:#807666;font-size:10px;padding:30px}
-@media(max-width:600px){.doors{grid-template-columns:1fr}.screen{padding:90px 5% 45px}.panel{padding:22px 13px}.wheel-wrap,.wheel{width:205px;height:205px}.wheel span:nth-child(1){left:70px}.wheel span:nth-child(3){left:70px}.stars-area{min-height:330px}.star{font-size:40px}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <title>محمد وهبة | حكاية عمر</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topline"><span class="brand-mark">✦</span><span>حكاية محمد وهبة</span><span class="topline-note">بكل الحب 🤍</span></header>
 
-<header class="topline">
- <div class="brand">H <span style="color:#c9a45b">✦</span> M</div>
- <button class="back" id="backBtn" onclick="goWorld()" style="display:none">العودة للعالم</button>
-</header>
+  <main>
+    <section id="welcome" class="screen active welcome-screen">
+      <div class="welcome-ornament">✧　✦　✧</div>
+      <p class="eyebrow">حكاية بدأت بصدفة… وكبرت بحب</p>
+      <h1>محمد <span>وهبة</span></h1>
+      <p class="welcome-copy">ولأن أجمل الحكايات تستحق نهاية تشبهها…<br>لحظة تفضل معاكم العمر كله. 🤍</p>
+      <button class="gold-button" id="startButton">ابدأ الحكاية <span>✧</span></button>
+      <div class="welcome-foot">صُنعت بمحبة، لتبقى ذكرى جميلة</div>
+    </section>
 
-<section id="welcome" class="center-screen active">
- <div class="wrap">
-  <div class="kicker">حكاية كُتبت بحب</div>
-  <h1>بعض الحكايات لا تشبه غيرها</h1>
-  <p class="intro">لأنها تبدأ بصدفة، وتكبر بحب، وتحلم بعمر كامل من التفاصيل الجميلة…</p>
-  <div class="hero-names">محمد <span>و</span> هبة</div>
-  <p class="subtitle">ولأن أجمل الحكايات تستحق نهاية تشبهها… لحظة تفضل معاكم العمر كله. 🤍</p>
-  <button class="gold-btn" onclick="enterWorld()">ابدأ الحكاية ✨</button>
- </div>
-</section>
+    <section id="world" class="screen">
+      <div class="section-heading">
+        <p class="eyebrow">عالم صغير لحكاية كبيرة</p>
+        <h2>اختاروا باب الحكاية</h2>
+        <p>كل باب وراه تفصيلة… وكل تفصيلة إلها مكان بالقلب.</p>
+      </div>
+      <div class="door-grid">
+        <button class="door-card" data-room="clues"><span class="door-number">01</span><span class="door-icon">⌑</span><strong>أثر يقود إلى سر</strong><small>ثلاثة مفاتيح لفتح الحكاية</small><span class="door-status" id="status-clues">ابدأوا من هنا</span></button>
+        <button class="door-card locked" data-room="memory"><span class="door-number">02</span><span class="door-icon">❋</span><strong>ذكري بتستاهل تتعاد</strong><small>عجلة الحكايات واللحظات</small><span class="door-status" id="status-memory">مغلق 🔒</span></button>
+        <button class="door-card locked" data-room="gift"><span class="door-number">03</span><span class="door-icon">♧</span><strong>الهدية المخفية</strong><small>رسالة صغيرة ومفاجأة من القلب</small><span class="door-status" id="status-gift">مغلق 🔒</span></button>
+        <button class="door-card locked" data-room="wishes"><span class="door-number">04</span><span class="door-icon">☾</span><strong>مرصد الأحلام</strong><small>أربع أمنيات تحت سماء واحدة</small><span class="door-status" id="status-wishes">مغلق 🔒</span></button>
+      </div>
+      <div class="world-bottom"><span id="progressText">تم فتح 0 من 4 أبواب</span><button class="text-button" id="finalShortcut" disabled>البوابة الأخيرة ←</button></div>
+    </section>
 
-<section id="world" class="screen">
- <div class="wrap">
-  <div class="kicker" style="text-align:center">عالم الحكاية</div>
-  <h2>كل باب وراه حكاية</h2>
-  <p style="text-align:center">اختاروا الأبواب واكتشفوا التفاصيل المخبّأة بين السطور. 🤍</p>
-  <div class="doors">
-   <button class="door" onclick="openRoom('clues')"><span class="symbol">✧</span><strong>أثر يقود إلى سر</strong><small>ثلاثة مفاتيح تفتح الحكاية</small></button>
-   <button class="door" id="doorMemory" disabled onclick="openRoom('memory')"><span class="symbol">◉</span><strong>ذكري بتستاهل تتعاد</strong><small>عجلة الحكايات</small></button>
-   <button class="door" id="doorGift" disabled onclick="openRoom('gift')"><span class="symbol">♕</span><strong>الهدية المخفية</strong><small>شيء صغير من القلب</small></button>
-   <button class="door" id="doorWishes" disabled onclick="openRoom('wishes')"><span class="symbol">☾</span><strong>مرصد الأحلام</strong><small>أمنيات تحت ضوء النجوم</small></button>
-  </div>
-  <button class="gold-btn" id="finalBtn" style="display:none" onclick="openRoom('final')">البوابة الأخيرة 🤍</button>
-  <p class="lock-note">بعض الأبواب تنتظر مفاتيحها…</p>
- </div>
-</section>
+    <section id="clues" class="screen room-screen">
+      <button class="back-button" data-back>← العودة للعالم</button>
+      <div class="section-heading"><p class="eyebrow">أثر يقود إلى سر</p><h2>ثلاثة مفاتيح… وثلاث حكايات</h2><p>حلّوا المفاتيح بالترتيب، وكل إجابة صحيحة تفتح باباً جديداً.</p></div>
+      <div class="clue-list">
+        <article class="clue-card" id="clue-card-0"><span class="clue-index">المفتاح الأول</span><h3>في أي يوم بدأت حكاية الخطوبة؟</h3><p class="hint">اكتبوا التاريخ كما تتذكروه.</p><div class="answer-row"><input id="answer-0" type="text" inputmode="numeric" placeholder="اليوم-الشهر-السنة" autocomplete="off"><button class="small-gold" data-check="0">تحقق</button></div><p class="feedback" id="feedback-0"></p></article>
+        <article class="clue-card is-disabled" id="clue-card-1"><span class="clue-index">المفتاح الثاني</span><h3>متى وُلدت هبة؟</h3><p class="hint">تاريخ ميلاد صاحبة الحكاية.</p><div class="answer-row"><input id="answer-1" type="text" inputmode="numeric" placeholder="اليوم-الشهر-السنة" autocomplete="off" disabled><button class="small-gold" data-check="1" disabled>تحقق</button></div><p class="feedback" id="feedback-1"></p></article>
+        <article class="clue-card is-disabled" id="clue-card-2"><span class="clue-index">المفتاح الثالث</span><h3>في كلمة دايمًا بتقولها لحبيبتك، فيها غزل ودلع، وبقت من الكلمات المميزة بينكم… إيه هي؟</h3><div class="answer-row"><input id="answer-2" type="text" placeholder="اكتبوا الكلمة" autocomplete="off" disabled><button class="small-gold" data-check="2" disabled>تحقق</button></div><p class="feedback" id="feedback-2"></p></article>
+      </div>
+    </section>
 
-<section id="clues" class="screen">
- <div class="wrap">
-  <div class="kicker" style="text-align:center">المفتاح الأول</div>
-  <h2>أثر يقود إلى سر</h2>
-  <p style="text-align:center">كل حكاية إلها تواريخ ما بتتنسي… وكلمة إلها معنى خاص.</p>
-  <div class="panel">
-   <h3>المفتاح الأول</h3>
-   <p>ما هو تاريخ خطوبتكم؟</p>
-   <div class="code-row"><input id="code1" placeholder="اكتب التاريخ هنا"></div>
-   <button class="gold-btn" onclick="checkCode(1)">تحقق من المفتاح</button>
-   <div class="feedback" id="feedback1"></div>
-  </div>
-  <div class="panel">
-   <h3>المفتاح الثاني</h3>
-   <p>ما هو تاريخ ميلاد هبة؟</p>
-   <div class="code-row"><input id="code2" placeholder="اكتب التاريخ هنا"></div>
-   <button class="gold-btn" onclick="checkCode(2)">تحقق من المفتاح</button>
-   <div class="feedback" id="feedback2"></div>
-  </div>
-  <div class="panel">
-   <h3>المفتاح الثالث</h3>
-   <p>في كلمة دايمًا بتقولها لحبيبتك، فيها غزل ودلع، وبقت من الكلمات المميزة بينكم… إيه هي؟</p>
-   <div class="code-row"><input id="code3" placeholder="اكتب الكلمة هنا"></div>
-   <button class="gold-btn" onclick="checkCode(3)">تحقق من المفتاح</button>
-   <div class="feedback" id="feedback3"></div>
-  </div>
-  <div style="text-align:center"><button class="ghost-btn" onclick="goWorld()">العودة للعالم</button></div>
- </div>
-</section>
+    <section id="memory" class="screen room-screen">
+      <button class="back-button" data-back>← العودة للعالم</button>
+      <div class="section-heading"><p class="eyebrow">ذكري بتستاهل تتعاد</p><h2>عجلة الحكايات</h2><p>لفّوا العجلة، وخلي كل مرة ترجعلكم ذكرى من اللي بتحبوها.</p></div>
+      <div class="wheel-wrap"><div class="wheel-pointer">▼</div><div class="wheel" id="wheel"><div class="wheel-center">لفّوا<br>الحكاية</div></div></div>
+      <button class="gold-button" id="spinButton">خلّينا نلفّ ✨</button>
+      <article class="memory-result hidden" id="memoryResult"><h3 id="memoryTitle"></h3><p id="memoryText"></p><div id="memoryMedia" class="memory-media"></div><button class="small-gold" id="nextSpin">كمّلوا الحكاية</button></article>
+      <p class="muted-note" id="wheelRemaining">باقي 4 مفاجآت</p>
+    </section>
 
-<section id="memory" class="screen">
- <div class="wrap">
-  <div class="kicker" style="text-align:center">أربع حكايات… وكل واحدة إلها مكان</div>
-  <h2>ذكري بتستاهل تتعاد</h2>
-  <p style="text-align:center">خلّي العجلة تختارلكم ذكرى من حكايتكم.</p>
-  <div class="wheel-wrap">
-   <div class="pointer">▼</div>
-   <div class="wheel" id="wheel">
-    <span>لحظة خاصة</span><span>أول لقاء</span><span>ضحكة لا تُنسى</span><span>ذكرى بالعمر</span>
-   </div>
-  </div>
-  <div style="text-align:center"><button class="gold-btn" id="spinBtn" onclick="spinWheel()">دوّر العجلة ✨</button></div>
-  <div class="memory-result" id="memoryResult">
-   <h3 id="memoryTitle"></h3>
-   <div id="memoryContent"></div>
-   <p id="memoryText"></p>
-   <button class="gold-btn" id="nextSpin" onclick="nextMemory()">كمّلوا الحكاية</button>
-  </div>
-  <div style="text-align:center"><button class="ghost-btn" onclick="goWorld()">العودة للعالم</button></div>
- </div>
-</section>
+    <section id="gift" class="screen room-screen">
+      <button class="back-button" data-back>← العودة للعالم</button>
+      <div class="section-heading"><p class="eyebrow">الهدية المخفية</p><h2>في كلام من القلب…</h2><p>افتحوا الهدية على مهلكم.</p></div>
+      <button class="gift-box" id="giftBox" aria-label="افتح الهدية"><span>🎁</span><small>اضغط لفتح الهدية</small></button>
+      <article id="giftMessage" class="letter hidden"><div class="letter-star">✧</div><p>يمكن أجمل حاجة في الحكاية مش بس إننا لقينا بعض، لكن إننا بقينا نختار بعض كل يوم…<br>في أيام هتكون سهلة، وأيام تانية محتاجة صبر وتفاهم، بس الأهم نفضل دايمًا سند لبعض، ونلاقي في بعض البيت اللي نرتاح فيه.<br>خلي الضحكة بينا دايمًا حاضرة، وخلي كل يوم جديد يضيف لحكايتنا ذكرى حلوة.<br><strong>بحبك</strong></p><button class="gold-button" id="claimGift">استلم المفاجأة</button></article>
+      <div id="giftReveal" class="gift-reveal hidden"><img src="IMG-20261219-WA0009.jpg" alt="صورة الهدية" class="gift-photo"><audio id="giftAudio" src="Savetik_1797793465.mp3" preload="none" controls></audio></div>
+    </section>
 
-<section id="gift" class="screen">
- <div class="wrap">
-  <div class="kicker" style="text-align:center">من القلب للقلب</div>
-  <h2>الهدية المخفية</h2>
-  <p style="text-align:center">في هدية مستنياك… بس قبلها في كلام لازم يتقال.</p>
-  <button class="gift-box" id="giftBox" onclick="openGift()"><span>🎁</span><b>افتح الهدية</b></button>
-  <div class="gift-message" id="giftMessage">يمكن أجمل حاجة في الحكاية مش بس إننا لقينا بعض، لكن إننا بقينا نختار بعض كل يوم…
-في أيام هتكون سهلة، وأيام تانية محتاجة صبر وتفاهم، بس الأهم نفضل دايمًا سند لبعض، ونلاقي في بعض البيت اللي نرتاح فيه.
-خلي الضحكة بينا دايمًا حاضرة، وخلي كل يوم جديد يضيف لحكايتنا ذكرى حلوة.
-بحبك</div>
-  <div id="claimArea" style="display:none;text-align:center"><button class="gold-btn" onclick="claimGift()">استلم المفاجأة 🤍</button></div>
-  <div class="gift-surprise" id="giftSurprise">
-   <img src="IMG-20261219-WA0009.jpg" alt="هدية هبة لمحمد">
-   <audio id="giftAudio" controls preload="metadata" style="width:min(100%,450px)">
-    <source src="Savetik_1797793465.mp3" type="audio/mpeg">
-   </audio>
-  </div>
-  <div style="text-align:center"><button class="ghost-btn" onclick="goWorld()">العودة للعالم</button></div>
- </div>
-</section>
+    <section id="wishes" class="screen room-screen">
+      <button class="back-button" data-back>← العودة للعالم</button>
+      <div class="section-heading"><p class="eyebrow">مرصد الأحلام</p><h2>أمنيات تحت نفس السما</h2><p>اضغطوا على النجوم واحدة واحدة، واكتشفوا الأمنيات المخبّاية.</p></div>
+      <div class="sky-scene"><div class="moon" id="moon" role="button" tabindex="0" aria-label="القمر">☾</div><button class="star star-one" data-star="0">✦</button><button class="star star-two" data-star="1">✦</button><button class="star star-three" data-star="2">✦</button><button class="star star-four" data-star="3">✦</button></div>
+      <div class="wish-message" id="wishMessage">اختاروا نجمة لتظهر أمنيتها هنا.</div>
+      <p class="moon-hint" id="moonHint">القمر رح يضيء بعد ما تكتشفوا الأمنيات الأربع.</p>
+    </section>
 
-<section id="wishes" class="screen">
- <div class="wrap">
-  <div class="kicker" style="text-align:center">تحت سماء واحدة</div>
-  <h2>مرصد الأحلام</h2>
-  <p style="text-align:center">أربع نجوم مخبّأة… اضغطوا عليها لتظهر أمنياتها.</p>
-  <div class="dream-card panel">
-   <div class="stars-area">
-    <div><button class="star" id="star0" onclick="revealStar(0)">✦</button><div class="star-text" id="wish0"></div></div>
-    <div><button class="star" id="star1" onclick="revealStar(1)">✧</button><div class="star-text" id="wish1"></div></div>
-    <div><button class="star" id="star2" onclick="revealStar(2)">✧</button><div class="star-text" id="wish2"></div></div>
-    <div><button class="star" id="star3" onclick="revealStar(3)">✦</button><div class="star-text" id="wish3"></div></div>
-    <button class="moon" id="moon" onclick="revealMoon()">☾</button>
-   </div>
-   <div class="moon-message" id="moonMessage">ولو ليا أمنية واحدة من كل قلبي… فهي إننا نفضل سوا، ونعيش كل اللي لسه بنحلم بيه، وتكون أجمل أيامنا لسه جاية. 🤍</div>
-  </div>
-  <div style="text-align:center"><button class="ghost-btn" onclick="goWorld()">العودة للعالم</button></div>
- </div>
-</section>
+    <section id="final" class="screen room-screen final-screen">
+      <div class="section-heading"><p class="eyebrow">البوابة الأخيرة</p><h2>لحظة تفضل معاكم العمر كله</h2><p>وفي الختام… لحظة حلوة تفضل ذكرى في قلوبكم لسنين جاية. 🤍</p></div>
+      <video class="final-video" id="finalVideo" src="lv_0_20261220222004.mp4" controls playsinline preload="metadata"></video>
+      <div class="final-letter hidden" id="finalLetter">ويمكن الحكاية لسه بأولها… ولسه مستنيين أيام كتير حلوة، وذكريات أجمل، وعمر مليان حب. خلي كل لحظة جاية تكون بداية لحكاية جديدة. 🤍</div>
+      <button class="text-button" data-back>العودة للعالم</button>
+    </section>
+  </main>
 
-<section id="final" class="screen">
- <div class="wrap" style="text-align:center">
-  <div class="kicker">آخر باب… وبداية عمر</div>
-  <h2>البوابة الأخيرة</h2>
-  <p class="final-text">وفي الختام… لحظة حلوة تفضل ذكرى في قلوبكم لسنين جاية. 🤍</p>
-  <video class="final-video" id="finalVideo" controls playsinline preload="metadata">
-   <source src="lv_0_20261220222004.mp4" type="video/mp4">
-  </video>
-  <p class="final-text">ويمكن الحكاية لسه بأولها… ولسه مستنيين أيام كتير حلوة، وذكريات أجمل، وعمر مليان حب. خلي كل لحظة جاية تكون بداية لحكاية جديدة. 🤍</p>
-  <button class="ghost-btn" onclick="goWorld()">العودة للعالم</button>
- </div>
-</section>
-
-<div id="lightbox" onclick="closeLightbox()"><button>×</button><img id="lightboxImg" alt="صورة مكبرة"></div>
-<footer>صُنعت بمحبة… لتبقى الحكاية ذكرى جميلة 🤍</footer>
-
-<script>
-const screens=["welcome","world","clues","memory","gift","wishes","final"];
-const unlocked={memory:false,gift:false,wishes:false};
-const completed={memory:false,gift:false,wishes:false};
-const solved=[false,false,false];
-let remaining=[0,1,2,3],spinning=false,currentMemory=null;
-const memories=[
- {title:"لحظة خاصة",text:"يمكن بالنسبة للعالم مجرد صور… بس بالنسبة إلنا حكايات صغيرة، وضحكات، وتفاصيل بنحب نرجعلها كل ما اشتقنا.",type:"photos",files:["IMG-20260613-WA0026.jpg","IMG-20261219-WA0002.jpg","IMG-20261219-WA0006.jpg","IMG-20261219-WA0010.jpg"]},
- {title:"أول لقاء",text:"أول لقاء… لبداية الحكاية. 🤍",type:"video",file:"lv_0_20261220221441.mp4"},
- {title:"ضحكة لا تُنسى",text:"مش كل الذكريات بدها كلام… في ذكريات كل ما نتذكرها بنضحك من قلبنا. 😂🤍",type:"video",file:"lv_0_20261220221746.mp4"},
- {title:"ذكرى بالعمر",text:"ومن بين كل الأيام، كان هاد اليوم إله مكان مختلف… اليوم اللي صارت فيه الحكاية وعد، وصار للحب ذكرى بنرجعلها طول العمر. 🤍",type:"photo",file:"IMG-20260619-WA0110.jpg"}
-];
-const wishes=[
-"يا رب أفضل دايمًا المكان اللي ترتاح فيه، والقلب اللي تطمّن جنبه.",
-"يا رب ضحكتنا تفضل منوّرة أيامنا، مهما الدنيا اتغيّرت.",
-"يا رب كل حلم بنحلم بيه سوا، ييجي يوم ونشوفه حقيقة.",
-"يا رب نفضل نختار بعض كل يوم، ونكبر سوا وإيدينا في إيد بعض."
-];
-function show(id){
- screens.forEach(s=>document.getElementById(s).classList.remove("active"));
- document.getElementById(id).classList.add("active");
- document.getElementById("backBtn").style.display=["welcome","world"].includes(id)?"none":"block";
- window.scrollTo(0,0);
-}
-function enterWorld(){show("world")}
-function goWorld(){show("world")}
-function openRoom(id){
- if(id==="memory"&&!unlocked.memory||id==="gift"&&!unlocked.gift||id==="wishes"&&!unlocked.wishes)return;
- if(id==="final"&&!Object.values(completed).every(Boolean))return;
- show(id);
-}
-function norm(s){return s.trim().toLowerCase().replace(/[أإآ]/g,"ا").replace(/\s+/g,"").replace(/[ـ]/g,"")}
-function checkCode(n){
- const expected=["18-6-2026","1-7-1999","ياجميل"][n-1];
- const value=norm(document.getElementById("code"+n).value).replace(/[./]/g,"-");
- const target=norm(expected);
- const ok=n===3?value===target:value===target;
- const feedback=document.getElementById("feedback"+n);
- if(ok){
-  solved[n-1]=true;
-  feedback.textContent="المفتاح صحيح… انفتح باب جديد 🤍";
-  if(n===1)unlocked.memory=true;
-  if(n===2)unlocked.gift=true;
-  if(n===3)unlocked.wishes=true;
-  updateWorld();
- }else feedback.textContent="لسه مش هو… جرّب مرة تانية.";
-}
-function updateWorld(){
- document.getElementById("doorMemory").disabled=!unlocked.memory;
- document.getElementById("doorGift").disabled=!unlocked.gift;
- document.getElementById("doorWishes").disabled=!unlocked.wishes;
- document.getElementById("finalBtn").style.display=Object.values(completed).every(Boolean)?"inline-block":"none";
-}
-function spinWheel(){
- if(spinning||remaining.length===0)return;
- spinning=true;
- document.getElementById("spinBtn").disabled=true;
- const index=Math.floor(Math.random()*remaining.length);
- currentMemory=remaining.splice(index,1)[0];
- const wheel=document.getElementById("wheel");
- const angle=360*5+(index*90)+Math.floor(Math.random()*50);
- wheel.style.transform=`rotate(${angle}deg)`;
- setTimeout(()=>showMemory(currentMemory),4100);
-}
-function showMemory(index){
- const m=memories[index];
- document.getElementById("memoryTitle").textContent=m.title;
- document.getElementById("memoryText").textContent=m.text;
- const content=document.getElementById("memoryContent");
- content.innerHTML="";
- if(m.type==="photos"){
-  const grid=document.createElement("div");grid.className="memory-grid";
-  m.files.forEach(file=>{
-   const img=document.createElement("img");img.src=file;img.alt=m.title;img.onclick=()=>openLightbox(file);grid.appendChild(img);
-  });
-  content.appendChild(grid);
- }else if(m.type==="video"){
-  const video=document.createElement("video");video.className="memory-video";video.controls=true;video.playsInline=true;
-  const source=document.createElement("source");source.src=m.file;source.type="video/mp4";video.appendChild(source);content.appendChild(video);
- }else{
-  const img=document.createElement("img");img.className="memory-single";img.src=m.file;img.alt=m.title;img.onclick=()=>openLightbox(m.file);content.appendChild(img);
- }
- document.getElementById("memoryResult").classList.add("show");
- document.getElementById("nextSpin").textContent=remaining.length?"كمّلوا الحكاية":"إنهاء الحكايات";
- spinning=false;
-}
-function nextMemory(){
- document.getElementById("memoryResult").classList.remove("show");
- if(remaining.length){
-  document.getElementById("spinBtn").disabled=false;
-  document.getElementById("spinBtn").textContent="دوّروا مرة ثانية";
- }else{
-  completed.memory=true;
-  document.getElementById("spinBtn").textContent="اكتملت الحكايات 🤍";
-  document.getElementById("spinBtn").disabled=true;
-  updateWorld();
- }
-}
-function openGift(){
- document.getElementById("giftBox").style.display="none";
- document.getElementById("giftMessage").classList.add("show");
- document.getElementById("claimArea").style.display="block";
-}
-function claimGift(){
- document.getElementById("claimArea").style.display="none";
- document.getElementById("giftSurprise").classList.add("show");
- completed.gift=true;
- updateWorld();
- const audio=document.getElementById("giftAudio");
- audio.play().catch(()=>{});
-}
-function revealStar(i){
- const star=document.getElementById("star"+i);
- if(star.classList.contains("lit"))return;
- star.classList.add("lit");
- document.getElementById("wish"+i).textContent=wishes[i];
- star.disabled=true;
- if([0,1,2,3].every(n=>document.getElementById("star"+n).classList.contains("lit"))){
-  document.getElementById("moon").style.cursor="pointer";
- }
-}
-function revealMoon(){
- if(![0,1,2,3].every(n=>document.getElementById("star"+n).classList.contains("lit")))return;
- document.getElementById("moon").classList.add("lit");
- document.getElementById("moon").disabled=true;
- document.getElementById("moonMessage").classList.add("show");
- completed.wishes=true;
- updateWorld();
-}
-function openLightbox(src){
- document.getElementById("lightboxImg").src=src;
- document.getElementById("lightbox").classList.add("show");
-}
-function closeLightbox(){document.getElementById("lightbox").classList.remove("show")}
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeLightbox()});
-updateWorld();
-</script>
+  <footer>صُنعت بمحبة لتكون ذكرى لا تشبه غيرها <span>✦</span></footer>
+  <div class="lightbox hidden" id="lightbox"><button id="closeLightbox" aria-label="إغلاق">×</button><img id="lightboxImage" alt="عرض الصورة"></div>
+  <script src="script.js"></script>
 </body>
 </html>
