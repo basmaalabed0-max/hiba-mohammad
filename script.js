@@ -1,54 +1,146 @@
-const $ = id => document.getElementById(id);
-document.querySelectorAll("[data-scroll]").forEach(b=>b.addEventListener("click",()=>document.querySelector(b.dataset.scroll).scrollIntoView({behavior:"smooth"})));
-$("menuToggle").addEventListener("click",()=>$("mainNav").classList.toggle("open"));
-document.querySelectorAll("#mainNav a").forEach(a=>a.addEventListener("click",()=>$("mainNav").classList.remove("open")));
+const $ = (id) => document.getElementById(id);
+const screens = [...document.querySelectorAll('.screen')];
+const unlocked = { clues: true, memory: false, gift: false, wishes: false };
+const completed = { memory: false, gift: false, wishes: false };
+const answers = ['18-6-2026', '1-7-1999', 'يا جميل'];
+let solved = [false, false, false];
+let remaining = [0, 1, 2, 3];
+let currentMemory = null;
+let rotation = 0;
+let revealedStars = new Set();
 
-// معرض الصور: كل مربع يكشف صورته، والضغط على الصورة يفتحها بحجم أكبر.
-document.querySelectorAll(".gallery-tile").forEach(tile=>tile.addEventListener("click",()=>{
-  $("mediaLarge").src=tile.dataset.image;$("mediaView").classList.add("show");
+function show(id) {
+  screens.forEach(s => s.classList.toggle('active', s.id === id));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+$('startButton').addEventListener('click', () => show('world'));
+document.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', () => show('world')));
+
+document.querySelectorAll('.door-card').forEach(card => card.addEventListener('click', () => {
+  const room = card.dataset.room;
+  if (!unlocked[room]) return;
+  show(room);
+  if (room === 'memory') drawWheel();
 }));
-$("mediaClose").addEventListener("click",()=>$("mediaView").classList.remove("show"));
-$("mediaView").addEventListener("click",e=>{if(e.target===$("mediaView"))$("mediaView").classList.remove("show")});
 
-// الموسيقى تتوقف بعد عشرين ثانية، ويمكن إيقافها قبل ذلك.
-let dreamTimer=null;
-$("playDream").addEventListener("click",async()=>{
-  const audio=$("dreamAudio"),button=$("playDream");
-  if(!audio.paused){audio.pause();clearTimeout(dreamTimer);button.textContent="شغّلوا اللحظة ♡";$("dreamStatus").textContent="وقّفنا الموسيقى…";}
-  else{
-    try{audio.currentTime=0;await audio.play();button.textContent="إيقاف الموسيقى";$("dreamStatus").textContent="عيشوا اللحظة… 🤍";
-      clearTimeout(dreamTimer);dreamTimer=setTimeout(()=>{audio.pause();button.textContent="شغّلوا اللحظة ♡";$("dreamStatus").textContent="كانت لحظة حلوة… 🤍";},20000);
-    }catch(e){$("dreamStatus").textContent="اضغطوا مرة ثانية لتشغيل الموسيقى.";}
-  }
-});
-$("dreamAudio").addEventListener("ended",()=>{clearTimeout(dreamTimer);$("playDream").textContent="شغّلوا اللحظة ♡";});
+function updateWorld() {
+  ['memory', 'gift', 'wishes'].forEach(room => {
+    const card = document.querySelector(`[data-room="${room}"]`);
+    card.classList.toggle('locked', !unlocked[room]);
+    $(`status-${room}`).textContent = unlocked[room] ? (completed[room] ? 'اكتمل ✦' : 'مفتوح ✧') : 'مغلق 🔒';
+  });
+  const count = Object.values(completed).filter(Boolean).length;
+  $('progressText').textContent = `تم إنجاز ${count} من 3 غرف`;
+  $('finalShortcut').disabled = count !== 3;
+}
+$('finalShortcut').addEventListener('click', () => { if (Object.values(completed).every(Boolean)) show('final'); });
 
-// أربع مفاجآت فقط، وكل نتيجة تُسحب من القائمة حتى لا تتكرر.
-const prizes=[
- {name:"ذكرى",message:"ذكرى من حكايتكم مستنياكم تحت 🤍",target:"#memories"},
- {name:"أمنية",message:"أمنية من القلب مستنياكم تحت 🤍",target:".wish-section"},
- {name:"مفاجأة",message:"في هدية صغيرة مخصوص إلك… افتحها 🎁",target:"#giftBox"},
- {name:"ضحكة",message:"ضحكة حلوة مستنياكم تحت 🤍",target:".feature-card video"}
+function normalize(value) {
+  return value.trim().replace(/[\s./\\]/g, '-').replace(/ـ/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي');
+}
+document.querySelectorAll('[data-check]').forEach(button => button.addEventListener('click', () => {
+  const index = Number(button.dataset.check);
+  if (solved[index]) return;
+  const value = $('answer-' + index).value;
+  const correct = index === 2 ? normalize(value).replace(/-/g, ' ') === normalize(answers[index]).replace(/-/g, ' ') : normalize(value) === normalize(answers[index]);
+  if (!correct) { $('feedback-' + index).textContent = 'مش هاد المفتاح… جرّبوا مرة ثانية 🤍'; return; }
+  solved[index] = true;
+  $('feedback-' + index).textContent = 'إجابة صحيحة! انفتح باب جديد ✨';
+  $('answer-' + index).disabled = true;
+  button.disabled = true;
+  if (index === 0) { unlocked.memory = true; $('clue-card-1').classList.remove('is-disabled'); $('answer-1').disabled = false; document.querySelector('[data-check="1"]').disabled = false; }
+  if (index === 1) { unlocked.gift = true; $('clue-card-2').classList.remove('is-disabled'); $('answer-2').disabled = false; document.querySelector('[data-check="2"]').disabled = false; }
+  if (index === 2) { unlocked.wishes = true; }
+  updateWorld();
+}));
+$('answer-0').addEventListener('keydown', e => { if (e.key === 'Enter') document.querySelector('[data-check="0"]').click(); });
+$('answer-1').addEventListener('keydown', e => { if (e.key === 'Enter') document.querySelector('[data-check="1"]').click(); });
+$('answer-2').addEventListener('keydown', e => { if (e.key === 'Enter') document.querySelector('[data-check="2"]').click(); });
+
+const memories = [
+  { title: 'لحظة خاصة', text: 'يمكن بالنسبة للعالم مجرد صور… بس بالنسبة إلنا حكايات صغيرة، وضحكات، وتفاصيل بنحب نرجعلها كل ما اشتقنا.', type: 'photos', files: ['IMG-20260613-WA0026.jpg','IMG-20261219-WA0002.jpg','IMG-20261219-WA0006.jpg','IMG-20261219-WA0010.jpg'] },
+  { title: 'أول لقاء', text: 'أول لقاء… لبداية الحكاية. 🤍', type: 'video', file: 'lv_0_20261220221441.mp4' },
+  { title: 'ضحكة لا تُنسى', text: 'مش كل الذكريات بدها كلام… في ذكريات كل ما نتذكرها بنضحك من قلبنا. 😂🤍', type: 'video', file: 'lv_0_20261220221746.mp4' },
+  { title: 'ذكرى بالعمر', text: 'ومن بين كل الأيام، كان هاد اليوم إله مكان مختلف… اليوم اللي صارت فيه الحكاية وعد، وصار للحب ذكرى بنرجعلها طول العمر. 🤍', type: 'photo', file: 'IMG-20260619-WA0110.jpg' }
 ];
-let remaining=[...prizes],spin=0,busy=false;
-$("spinWheel").addEventListener("click",()=>{
- if(busy||!remaining.length)return;busy=true;
- const index=Math.floor(Math.random()*remaining.length),picked=remaining[index];
- spin+=1440+Math.floor(Math.random()*360);$("wheel").style.transform=`rotate(${spin}deg)`;
- $("wheelResult").textContent="العجلة بتختار… ✨";
- setTimeout(()=>{
-  remaining.splice(index,1);
-  $("wheelResult").innerHTML=`<strong>${picked.name}!</strong> — ${picked.message}`;
-  if(picked.target==="#giftBox")$("giftBox").scrollIntoView({behavior:"smooth",block:"center"});
-  else if(picked.target==="#memories"||picked.target===".wish-section")document.querySelector(picked.target).scrollIntoView({behavior:"smooth",block:"center"});
-  else document.querySelector("#games .feature-card:nth-child(2)").scrollIntoView({behavior:"smooth",block:"center"});
-  if(!remaining.length){$("spinWheel").disabled=true;$("spinWheel").textContent="انتهت المفاجآت";$("finishMessage").classList.add("show");}
-  busy=false;
- },3050);
+function drawWheel() {
+  const wheel = $('wheel');
+  const labels = ['لحظة خاصة', 'أول لقاء', 'ضحكة لا تُنسى', 'ذكرى بالعمر'];
+  const available = remaining.map(i => labels[i]);
+  wheel.style.background = remaining.length ? `conic-gradient(${remaining.map((v,i) => `${['#3b2d18','#171512','#4b391f','#211b13'][v]} ${i*100/remaining.length}% ${(i+1)*100/remaining.length}%`).join(',')})` : 'conic-gradient(#302719 0 100%)';
+  wheel.querySelectorAll('.wheel-label').forEach(n => n.remove());
+  available.forEach((label, i) => {
+    const node = document.createElement('span'); node.className = 'wheel-label'; node.textContent = label;
+    const angle = (i + .5) * (360 / available.length) - 90;
+    node.style.cssText = `position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(${angle}deg) translateY(-${Math.min(112, wheel.clientWidth*.34)}px) rotate(${-angle}deg);font-size:clamp(9px,2.6vw,12px);color:#f2d99f;white-space:nowrap;pointer-events:none`;
+    wheel.appendChild(node);
+  });
+  $('wheelRemaining').textContent = `باقي ${remaining.length} مفاجآت`;
+}
+function spinWheel() {
+  if (!remaining.length || currentMemory !== null) return;
+  const chosenPosition = Math.floor(Math.random() * remaining.length);
+  currentMemory = remaining[chosenPosition];
+  const sector = 360 / remaining.length;
+  const target = 360 - (chosenPosition * sector + sector / 2);
+  rotation += 360 * 5 + ((target - (rotation % 360) + 360) % 360);
+  $('wheel').style.transform = `rotate(${rotation}deg)`;
+  $('spinButton').disabled = true;
+  window.setTimeout(() => showMemory(currentMemory), 4300);
+}
+function showMemory(index) {
+  const item = memories[index];
+  $('memoryTitle').textContent = item.title;
+  $('memoryText').textContent = item.text;
+  const media = $('memoryMedia'); media.innerHTML = '';
+  if (item.type === 'photos') {
+    const grid = document.createElement('div'); grid.className = 'photo-grid';
+    item.files.forEach(file => { const img = document.createElement('img'); img.src = file; img.alt = 'ذكرى من الحكاية'; img.addEventListener('click', () => openLightbox(file)); grid.appendChild(img); });
+    media.appendChild(grid);
+  } else if (item.type === 'video') {
+    const video = document.createElement('video'); video.src = item.file; video.controls = true; video.playsInline = true; video.preload = 'metadata'; media.appendChild(video);
+  } else {
+    const img = document.createElement('img'); img.src = item.file; img.alt = 'ذكرى الخطوبة'; img.addEventListener('click', () => openLightbox(item.file)); media.appendChild(img);
+  }
+  $('memoryResult').classList.remove('hidden');
+  $('spinButton').classList.add('hidden');
+}
+$('spinButton').addEventListener('click', spinWheel);
+$('nextSpin').addEventListener('click', () => {
+  remaining = remaining.filter(i => i !== currentMemory); currentMemory = null; rotation = 0; $('wheel').style.transform = 'rotate(0deg)';
+  $('memoryResult').classList.add('hidden'); $('spinButton').classList.remove('hidden'); $('spinButton').disabled = false;
+  drawWheel();
+  if (!remaining.length) { completed.memory = true; $('spinButton').textContent = 'اكتملت الحكايات 🤍'; $('spinButton').disabled = true; updateWorld(); }
 });
 
-// فتح الهدية مرة واحدة.
-$("giftBox").addEventListener("click",()=>{
- $("giftMessage").classList.add("show");$("giftBox").querySelector("b").textContent="انفتحت الهدية ♡";
- $("giftBox").disabled=true;
+$('giftBox').addEventListener('click', () => { $('giftBox').classList.add('hidden'); $('giftMessage').classList.remove('hidden'); });
+$('claimGift').addEventListener('click', () => {
+  $('giftMessage').classList.add('hidden'); $('giftReveal').classList.remove('hidden'); completed.gift = true; updateWorld();
+  const audio = $('giftAudio'); audio.play().catch(() => {});
 });
+
+const wishes = [
+  'يا رب أفضل دايمًا المكان اللي ترتاح فيه، والقلب اللي تطمّن جنبه.',
+  'يا رب ضحكتنا تفضل منوّرة أيامنا، مهما الدنيا اتغيّرت.',
+  'يا رب كل حلم بنحلم بيه سوا، ييجي يوم ونشوفه حقيقة.',
+  'يا رب نفضل نختار بعض كل يوم، ونكبر سوا وإيدينا في إيد بعض.'
+];
+document.querySelectorAll('[data-star]').forEach(star => star.addEventListener('click', () => {
+  const index = Number(star.dataset.star); if (revealedStars.has(index)) return;
+  revealedStars.add(index); star.classList.add('lit'); $('wishMessage').textContent = wishes[index];
+  if (revealedStars.size === 4) { completed.wishes = true; $('moonHint').textContent = 'كل الأمنيات ظهرت… اضغطوا على القمر.'; updateWorld(); }
+}));
+function revealMoon() {
+  if (revealedStars.size !== 4) return;
+  $('moon').classList.add('lit'); $('wishMessage').textContent = 'ولو ليا أمنية واحدة من كل قلبي… فهي إننا نفضل سوا، ونعيش كل اللي لسه بنحلم بيه، وتكون أجمل أيامنا لسه جاية. 🤍';
+  $('moonHint').textContent = 'أمنية من القلب… 🤍';
+}
+$('moon').addEventListener('click', revealMoon);
+$('moon').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') revealMoon(); });
+
+$('finalVideo').addEventListener('ended', () => $('finalLetter').classList.remove('hidden'));
+function openLightbox(src) { $('lightboxImage').src = src; $('lightbox').classList.remove('hidden'); }
+$('closeLightbox').addEventListener('click', () => $('lightbox').classList.add('hidden'));
+$('lightbox').addEventListener('click', e => { if (e.target === $('lightbox')) $('lightbox').classList.add('hidden'); });
+window.addEventListener('resize', () => { if ($('memory').classList.contains('active')) drawWheel(); });
+updateWorld();
